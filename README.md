@@ -1,11 +1,11 @@
 ![SignalOS Web by TopGEOClaim. Six of seven checks pass in this example, for a score of 85 out of 100.](./docs/signalos-web.svg)
 
 <p align="center">
-  <a href="#run-locally"><strong>Run locally</strong></a> &nbsp;·&nbsp;
-  <a href="#scores">Seven checks</a> &nbsp;·&nbsp;
-  <a href="#interface-and-limits">API &amp; limits</a> &nbsp;·&nbsp;
+  <a href="#run-locally"><strong>Run&nbsp;locally</strong></a> &nbsp;·&nbsp;
+  <a href="#scores">Seven&nbsp;checks</a> &nbsp;·&nbsp;
+  <a href="#interface-and-limits">API&nbsp;&amp;&nbsp;limits</a> &nbsp;·&nbsp;
   <a href="#deploy">Deploy</a> &nbsp;·&nbsp;
-  <a href="https://github.com/topgeoclaim/signalos-playbook">SignalOS Playbook ↗</a>
+  <a href="https://github.com/topgeoclaim/signalos-playbook">Playbook&nbsp;↗</a>
 </p>
 
 **SignalOS Web** checks what a public page makes available without sign-in, cookies or JavaScript. Enter a URL to inspect its HTML, crawler rules and site files. You get **seven pass/fail results**, a **score out of 100** and a **JSON report** you can copy or download.
