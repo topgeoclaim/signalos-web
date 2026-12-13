@@ -1,55 +1,103 @@
-# SignalOS Web
+![SignalOS Web by TopGEOClaim. Six of seven checks pass in this example, for a score of 85 out of 100.](./docs/signalos-web.svg)
 
-Paste a public URL to check what a signed-out request can read. Get seven results, a score out of 100 and a JSON report you can copy or download. No sign-in, database, keys or inference services are required.
+<p align="center">
+  <a href="#run-locally"><strong>Run locally</strong></a> &nbsp;·&nbsp;
+  <a href="#scores">Seven checks</a> &nbsp;·&nbsp;
+  <a href="#interface-and-limits">API &amp; limits</a> &nbsp;·&nbsp;
+  <a href="#deploy">Deploy</a> &nbsp;·&nbsp;
+  <a href="https://github.com/topgeoclaim/signalos-playbook">SignalOS Playbook ↗</a>
+</p>
 
-This checks technical readiness only. It does not measure AI rankings or guarantee citations.
+**SignalOS Web** checks what a public page makes available without sign-in, cookies or JavaScript. Enter a URL to inspect its HTML, crawler rules and site files. You get **seven pass/fail results**, a **score out of 100** and a **JSON report** you can copy or download.
+
+> **Why 85/100?** In this [test case](https://github.com/topgeoclaim/signalos-web/blob/ccb9f93cb7310d7516a0e916fdd26b21860f7a10/test/scoring.test.js#L27-L33), six checks pass. The `llms.txt` file has 30 characters after trimming, one short of the 31 needed to earn the last 15 points.
+
+The score measures technical readiness for AI search. It does not predict rankings or guarantee citations.
 
 ## Run locally
 
-Use Node.js 24 and npm. From this directory run
+You’ll need **Node.js 24** and **npm**. The checker runs without API keys, a database or an AI service.
 
 ```sh
+git clone https://github.com/topgeoclaim/signalos-web.git
+cd signalos-web
 npm ci --ignore-scripts --no-audit --no-fund
 npm test
 npm start
 ```
 
-Open [the local checker](http://127.0.0.1:48793/). Enter a public URL including its scheme, for example `https://topgeoclaim.com`. Select **Check page**. Expand **View JSON** for a text copy if clipboard permission is unavailable. Stop the server with Ctrl+C.
+1. Open [the local checker](http://127.0.0.1:48793/) and enter a public URL with `https://` or `http://`, such as `https://topgeoclaim.com`.
+2. Select **Check page**. Each result shows the points earned and what the checker found.
+3. Choose **Copy JSON** or **Download JSON**. If clipboard access is blocked, expand **View JSON** to copy the report manually.
+
+Press `Ctrl+C` to stop the server. The tests use offline fixtures.
+
+## Scores
+
+Each check earns all its points or zero. The weights follow the [SignalOS command-line checker](https://github.com/topgeoclaim/signalos-playbook/blob/c5d431ddec2904575afd32c604db854ad9f19c7a/tools/signalos_check.py).
+
+| Check | Points | What passes |
+| --- | ---: | --- |
+| Signed-out access | 20 | The final page returns HTTP 200. |
+| Canonical link | 10 | A canonical link has a nonempty `href`. |
+| Crawler access | 20 | All five crawler groups can access the root under the checker’s `robots.txt` rules. |
+| `llms.txt` | 15 | HTTP 200, more than 30 characters after trimming, and no `<html` in the first 200 characters. |
+| Sitemap | 15 | A readable sitemap contains at least one `<loc>` tag. |
+| JSON-LD types | 10 | Parsed JSON-LD contains a string value for `@type`. |
+| Entity links | 10 | Parsed JSON-LD contains a string value for `sameAs`. |
+
+The final URL, title, meta description, word count and 16-character text fingerprint are for reference. They do not affect the score.
+
+<details>
+<summary><strong>How SignalOS interprets crawler rules and HTML</strong></summary>
+
+The checker reads root rules in `robots.txt`. A root-level `Allow` overrides a root-level `Disallow`. If the file is missing or unreadable, the checker treats access as allowed. It never impersonates a crawler or simulates a full crawl.
+
+The five values in `crawler_allowed` follow the order of the CLI’s `AI_BOTS` list. To match a token, the checker takes the SHA-256 digest of its lowercase UTF-8 spelling. These identifiers are public and require no secret.
+
+The [HTML parser](./lib/audit.js) reads the server response without running JavaScript. Markup recovery, URL normalization, shortened display fields and page changes can affect the details you see.
+
+</details>
+
+## Interface and limits
+
+With the local server running, send a JSON `POST` to `/api/check`. The request accepts one field, `url`.
+
+```sh
+curl -sS http://127.0.0.1:48793/api/check \
+  -H 'Content-Type: application/json' \
+  -d '{"url":"https://example.org/"}'
+```
+
+A completed check returns `score`, `max_score`, seven entries in `checks` and the page metadata. An HTTP error from the target page still counts toward the result. A rejected URL, timeout or network failure stops the check without a partial score.
+
+**Use public, non-sensitive URLs only.** The app stores no checks and sends no telemetry. Destination servers and hosting providers may log requests. Review URLs and metadata before sharing a report.
+
+<details>
+<summary><strong>Request limits and network behavior</strong></summary>
+
+| Resource | Limit |
+| --- | --- |
+| Input | 4 KiB of JSON and 2,048 URL characters |
+| Network | 3 redirects per resource, 12 requests overall and a 14-second network budget |
+| Response | 16 KiB of headers and 1,500,000 body bytes per response. Compressed bodies are refused. Parser complexity limits also apply. |
+| Per process | 4 concurrent checks and 30 starts per minute |
+
+The checker fetches the page, then reads `robots.txt`, `llms.txt` and sitemaps for the final origin. It tries up to three declared sitemap addresses and two conventional paths. Redirects and sitemaps may lead to another public host. It does not follow metadata links or crawl sitemap entries.
+
+Only HTTP and HTTPS on standard ports are allowed. The [network client](./lib/network.js) rejects credentials, non-public addresses, ambiguous numeric spellings and HTTPS downgrades. At each hop it checks every returned address, then opens a fresh connection to one checked IP while preserving the original host and TLS identity. It forwards no cookies or requester headers.
+
+</details>
 
 ## Deploy
 
 [![Deploy to Vercel](./deploy.svg)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Ftopgeoclaim%2Fsignalos-web)
 
-A deployment uses the project root, the static files in `public/` and one Node function in `api/check.js`. No environment variables or integrations are needed. The owner needs a hosting account. Check plan eligibility, outbound network policy, traffic limits and costs before deployment. Visitors need no account.
+Deploy from the repository root. Vercel serves [`public/`](./public/) and runs one Node.js function, [`api/check.js`](./api/check.js). No environment variables or integrations are required. The owner needs a hosting account. Visitors can use the checker without an account.
 
-## Scores
-
-The [public command-line checker](https://github.com/topgeoclaim/signalos-playbook/blob/c5d431ddec2904575afd32c604db854ad9f19c7a/tools/signalos_check.py) defines the scoring. Each passing check earns its full weight.
-
-| Check | Points | Pass condition |
-| --- | ---: | --- |
-| Signed-out access | 20 | Final response has HTTP status 200 |
-| Canonical link | 10 | A canonical link has a nonempty target |
-| Crawler access | 20 | None of the five crawler groups has a root block without a root allow |
-| llms.txt | 15 | HTTP 200, more than 30 trimmed characters and no HTML opening marker in the first 200 characters |
-| Sitemap | 15 | At least one location entry in a readable sitemap |
-| JSON-LD types | 10 | At least one string type in parsed JSON-LD |
-| Entity links | 10 | At least one string sameAs value in parsed JSON-LD |
-
-A missing robots file counts as allowed, following the CLI. This is a simple rule check, not a complete crawler simulation. The five booleans in `crawler_allowed` follow the order in the CLI's `AI_BOTS` list. For each token the comparison key is the SHA-256 digest of its lowercase UTF-8 spelling. These public rule identifiers require no secret. The checker never impersonates a crawler.
-
-The final URL, title, meta description, word count and 16-character text fingerprint add context without affecting points. The parser reads the response without executing JavaScript. Markup recovery, URL normalization, truncation of long display fields and different versions of a page can produce different details.
-
-## Interface and limits
-
-Send a JSON POST to `/api/check` with a single field such as `{"url":"https://example.org/"}`. Success returns the score and seven checks. A rejected target, timeout or transport failure stops the check without returning a misleading partial score. A normal HTTP error still counts toward the result. The tests use offline fixtures.
-
-- Submit public, non-sensitive URLs only. The service reads the page, then robots.txt, llms.txt and sitemaps for the final origin. It tries up to three declared sitemap addresses and two conventional paths. A redirect or sitemap can lead to another public host. It does not follow metadata links or crawl sitemap entries.
-- Only HTTP and HTTPS on standard ports are allowed. No credentials, non-public addresses, ambiguous numeric spellings or HTTPS redirect downgrades. Every hop checks the complete returned address set, then opens a fresh connection to one checked IP with the original host and TLS identity. No cookies or requester headers are forwarded.
-- Input is limited to 4 KiB of JSON and 2,048 URL characters. There are at most three redirects per resource, twelve outgoing requests overall and a 14-second network budget. Each response permits 16 KiB of headers and 1,500,000 body bytes. Compressed bodies are refused. Parser complexity limits also apply.
-- One process permits four concurrent checks and 30 starts per minute. These are local limits. For public use, add network-level egress protection against private and infrastructure destinations plus a global traffic limit. Use an isolated runtime with no private routes or privileged network access. Hosting networks may treat some public address ranges specially.
-- The app does not store checks or send telemetry. Destination servers and the hosting platform may record requests. The report includes URLs and page metadata. Review it before sharing.
+> [!IMPORTANT]
+> **Before public deployment**, isolate the runtime from private routes and privileged networks. Block outbound access to private and infrastructure destinations at the network level. Add a global traffic limit because the built-in limits apply per process. Check hosting plan eligibility, outbound network policies, traffic limits and costs. Some hosts route public address ranges differently.
 
 ## License
 
-MIT. See [LICENSE](./LICENSE). Third-party packages retain their own licenses.
+[MIT](./LICENSE) · SignalOS Contributors / [TopGEOClaim](https://topgeoclaim.com/). Third-party packages retain their own licenses.
