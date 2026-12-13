@@ -123,7 +123,7 @@ Deploy from the repository root. Vercel serves [`public/`](./public/) and runs o
 > [!IMPORTANT]
 > **Before public deployment**, isolate the runtime from private routes and privileged networks. Block outbound access to private and infrastructure destinations at the network level. Add a global traffic limit because the built-in limits apply per process. Check hosting plan eligibility, outbound network policies, traffic limits and costs. Some hosts route public address ranges differently.
 
-**Prefer hosted / managed?** [TopGEOClaim’s hosted app](https://app.topgeoclaim.com) offers a free website check. Sign-in is required. The app is closed source and separate from both MIT projects. TopGEOClaim also offers Managed Delivery.
+**Prefer hosted / managed?** [TopGEOClaim’s hosted app](https://app.topgeoclaim.com) offers a free website check. No sign-in required. The app is closed source and separate from both MIT projects. TopGEOClaim also offers Managed Delivery.
 
 ## License
 
