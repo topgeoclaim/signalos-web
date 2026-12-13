@@ -14,6 +14,9 @@
 
 ## Part of SignalOS
 
+**Service as a Software · Sell Work, Not Software**
+Compare two JSON reports to catch markup lost in a release. Your team or TopGEOClaim Managed Delivery can then check the fix on the public page while signed out.
+
 Self-host the MIT checker for **seven pass/fail results** and a JSON report. The [SignalOS Playbook](https://github.com/topgeoclaim/signalos-playbook) shows your team how to review the fix, lock the approved files with SHA-256 and check the live page signed out.
 
 ![Typical scope of monitoring, unchecked posting and SignalOS. MIT tools check raw HTML and expose the weights. A team produces visuals, reviews changes and verifies the public result.](./docs/signalos-vs-alternatives.svg)
