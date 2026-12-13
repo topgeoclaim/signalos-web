@@ -1,0 +1,77 @@
+*{box-sizing:border-box}
+:root{font:16px/1.5 system-ui,sans-serif;color:#102f31;background:#f4f6ef;--muted:#506565;--line:#dce3db}
+body{margin:0 auto;width:min(100% - 44px,968px)}
+header,footer,.brand,.heading,.actions,.search{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:25px 0;border-bottom:1px solid #cbd5cc}
+.brand{font-size:23px;letter-spacing:-1px;font-weight:750;gap:10px}
+.brand svg{width:35px;fill:#123e3e}
+.badge,.kicker,.ring span,li b,.index,.heading>span{font:600 13px ui-monospace,Consolas,monospace}
+.badge,.heading>span{color:var(--muted)}
+.intro{margin:42px 0 28px}
+.kicker{letter-spacing:1.4px;color:#17695c}
+.kicker span{margin:0 3px;color:#64998b}
+h1{font-size:clamp(34px,5.5vw,56px);line-height:1.08;letter-spacing:-.052em;margin:12px 0}
+p{margin:0;color:var(--muted)}
+.intro p{font-size:17px}
+label{font-size:14px;font-weight:650}
+.search{gap:8px;margin:7px 0}
+input,button{font:inherit;border-radius:12px}
+input{width:100%;min-width:0;flex:1;border:1px solid #9caea6;padding:14px 18px;color:inherit}
+button{cursor:pointer;border:1px solid transparent;background:#12574b;color:white;font-weight:650;padding:14px 24px}
+button:hover{background:#09352f}
+button:disabled{opacity:.75;cursor:wait}
+button span{margin-left:12px}
+:focus-visible{outline:3px solid #257cba;outline-offset:3px}
+#hint,footer{font-size:13px;color:var(--muted)}
+#status:not(:empty){background:#e1eddf;border-radius:8px;margin-top:18px;padding:12px 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:32% minmax(0,1fr);gap:18px;margin:24px 0 18px}
+section{border-radius:20px;border:1px solid var(--line);background:white;padding:26px 28px;min-width:0}
+h2{font-size:19px;letter-spacing:-.03em;margin:0}
+.summary{background:#0c3736;border:0;color:#fff;display:flex;align-items:center;flex-direction:column;text-align:center}
+.ring{width:min(100%,182px);aspect-ratio:1;position:relative;display:grid;place-content:center;margin:24px auto 18px}
+.ring svg{position:absolute;inset:0;fill:none;stroke-width:9;stroke:#315755;transform:rotate(-90deg)}
+#arc{stroke:#b8ff96}
+.ring strong{font-size:58px;line-height:1;letter-spacing:-.06em}
+.ring span{font-size:11px;letter-spacing:1.6px;margin-top:8px;color:#d2e8df}
+#summary{color:#b8ff96;font-weight:650}
+#disclaimer{margin-top:22px;padding-top:16px;border-top:1px solid #41625c;color:#e1eee9;font-size:14px;text-align:left}
+.list{padding-bottom:12px}
+ol{padding:0;margin:15px 0 0}
+li{display:grid;grid-template-columns:45px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:13px 0;border-top:1px solid #e4e9e2;font-weight:550}
+li small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:3px;overflow-wrap:anywhere}
+.index{color:#59736e}
+.pass,.fail{font-weight:700;line-height:23px;text-align:center;font-size:13px;border-radius:6px}
+.pass{background:#dff4e5;color:#125744}
+.fail{background:#ffeadf;color:#9b320f}
+.actions{gap:8px}
+.actions button{font-size:14px;padding:9px 13px}
+#copy{background:white;color:#12574b;border:1px solid #94b0a7}
+dl{display:grid;grid-template-columns:145px minmax(0,1fr);gap:8px;font-size:15px;margin:24px 0}
+dt{color:var(--muted)}
+dd{margin:0;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600}
+pre{overflow:auto;background:#f2f5f2;font-size:14px;padding:16px;max-height:360px}
+footer{padding:16px 0 32px}
+@media(max-width:720px){
+  body{width:calc(100% - 32px)}
+  header{padding:17px 0}
+  .intro{margin:26px 0 18px}
+  .intro p{font-size:16px}
+  .grid{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:18px}
+  section{padding:20px}
+  .summary{display:grid;grid-template-columns:112px 1fr;gap:3px 16px;text-align:left}
+  .summary h2{align-self:end}
+  #summary{align-self:start}
+  .ring{grid-row:1/3;grid-column:1;margin:0;text-align:center}
+  .ring strong{font-size:38px}
+  .ring span{font-size:10px;letter-spacing:.6px}
+  #disclaimer{grid-column:1/-1;margin-top:12px;padding-top:12px}
+  #report .heading,.search{align-items:stretch;flex-direction:column}
+  input,button{padding:12px}
+  .actions{justify-content:flex-start;flex-wrap:wrap}
+  li{font-size:15px;gap:8px}
+  li b{font-size:12px}
+  dl{grid-template-columns:1fr;gap:0}
+  dd{margin-bottom:10px}
+  .badge,footer{font-size:12px}
+}

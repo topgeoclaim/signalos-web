@@ -1,0 +1,17 @@
+{
+  "name": "signalos-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node local.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "htmlparser2": "10.1.0"
+  }
+}

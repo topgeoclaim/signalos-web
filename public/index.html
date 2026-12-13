@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignalOS | Website readiness checker</title>
+<meta name="description" content="Check a public page for seven technical signals, from signed-out access to structured data. Copy or download the results as JSON.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10"/><path d="M8 23v-7m7 10V9m7 15V13m7 7v-4" stroke="#b8ff96" stroke-linecap="round" stroke-width="3"/></svg>SignalOS</div>
+<span class="badge">Open source <b>·</b> MIT</span></header>
+<main>
+<div class="intro">
+<div class="kicker">PUBLIC WEB <span>/</span> 01</div>
+<h1>Website readiness checker</h1>
+<p>See what a signed-out visitor can read. Check one page and its site files in seven steps.</p>
+</div>
+<form id="form">
+<label for="url">Public page URL</label>
+<div class="search"><input id="url" type="url" maxlength="2048" required placeholder="https://example.com" autocomplete="off" spellcheck="false" aria-describedby="hint">
+<button id="run">Check page <span aria-hidden="true">→</span></button></div>
+<div id="hint">Use public links only. Leave out passwords, tokens and private links.</div>
+</form>
+<div role="status" id="status"></div>
+<div class="grid">
+<section class="summary" aria-labelledby="score-heading">
+<h2 id="score-heading">Readiness score</h2>
+<div class="ring">
+<svg aria-hidden="true" viewBox="0 0 200 200"><circle cx="100" cy="100" r="91"/><circle id="arc" pathLength="100" cx="100" cy="100" r="91" stroke-dasharray="0 100"/></svg>
+<strong id="score">–</strong><span>OUT OF 100</span></div>
+<div id="summary">Ready for a URL</div>
+<p id="disclaimer">Technical readiness only. This score does not measure AI rankings or guarantee citations.</p>
+</section>
+<section class="list" aria-labelledby="signals"><div class="heading"><h2 id="signals">Seven checks</h2><span>Points</span></div>
+<ol id="checks"></ol></section>
+</div>
+<section id="report" hidden>
+<div class="heading"><h2>Page details</h2>
+<div class="actions"><button id="copy">Copy JSON</button><button id="save">Download JSON</button></div></div>
+<dl id="details"></dl><details><summary>View JSON</summary><pre tabindex="0" id="raw"></pre></details>
+</section>
+</main>
+<footer>SignalOS <span>Checks run without sign-in or cookies.</span></footer>
+</body>
+</html>
