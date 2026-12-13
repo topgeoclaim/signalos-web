@@ -35,7 +35,7 @@ The score measures technical readiness for AI search. It does not predict rankin
 
 ![Run the audit, apply the three-layer method, render visuals, review the exact files and publish across channels. Check the result signed out and send any discrepancy back for another audit.](./docs/signalos-stack-flow.svg)
 
-The **3-Layer Signal Stack** covers access, sourced answers and signed-out proof. The Playbook describes an 11-agent workflow. Your team handles visuals, independent review, human approval for sensitive actions and publishing. [Compare all eight capabilities](https://github.com/topgeoclaim) · [Watch the 18.4-second replay](https://www.linkedin.com/feed/update/urn:li:activity:7537786431411470337/)
+The **3-Layer Signal Stack** covers access, sourced answers and signed-out proof. The Playbook describes TopGEOClaim’s 13-seat setup. Your team handles visuals, independent review, human approval for sensitive actions and publishing. [Compare all eight capabilities](https://github.com/topgeoclaim) · [Watch the 18.4-second replay](https://www.linkedin.com/feed/update/urn:li:activity:7537786431411470337/)
 
 *Duration from the approved W2 video pack.*
 
