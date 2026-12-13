@@ -1,4 +1,8 @@
-![SignalOS Web by TopGEOClaim. Six of seven checks pass in this example, for a score of 85 out of 100.](./docs/signalos-web.svg)
+# SignalOS Web
+
+## Why SignalOS Web?
+
+**Your browser shows the product. Does the raw HTML contain its structured data?** Run a signed-out check before and after a release. If `Product` disappears from the JSON-LD types, compare the server response with the rendered page.
 
 <p align="center">
   <a href="#run-locally"><strong>Run&nbsp;locally</strong></a> &nbsp;·&nbsp;
@@ -8,11 +12,29 @@
   <a href="https://github.com/topgeoclaim/signalos-playbook">Playbook&nbsp;↗</a>
 </p>
 
-**SignalOS Web** checks what a public page makes available without sign-in, cookies or JavaScript. Enter a URL to inspect its HTML, crawler rules and site files. You get **seven pass/fail results**, a **score out of 100** and a **JSON report** you can copy or download.
+## Part of SignalOS
+
+Self-host the MIT checker for **seven pass/fail results** and a JSON report. The [SignalOS Playbook](https://github.com/topgeoclaim/signalos-playbook) shows your team how to review the fix, lock the approved files with SHA-256 and check the live page signed out.
+
+![Typical scope of monitoring, unchecked posting and SignalOS. MIT tools check raw HTML and expose the weights. A team produces visuals, reviews changes and verifies the public result.](./docs/signalos-vs-alternatives.svg)
+
+*Typical category scope; products vary. A cross means the step is not part of that category's default scope, not that a product fails.*
+
+One local Web audit of the TopGEOClaim homepage took **under 5 seconds** on 13 Dec 2026, excluding setup and browser time. Other pages can take longer. The zero-dependency Python CLI lives in the Playbook. Web uses a parser package.
+
+Enter a public URL to inspect its HTML, crawler rules and site files. Copy or download the score and report.
+
+The score measures technical readiness for AI search. It does not predict rankings or guarantee citations.
+
+![SignalOS Web by TopGEOClaim. Six of seven checks pass in this example, for a score of 85 out of 100.](./docs/signalos-web.svg)
 
 > **Why 85/100?** In this [test case](https://github.com/topgeoclaim/signalos-web/blob/ccb9f93cb7310d7516a0e916fdd26b21860f7a10/test/scoring.test.js#L27-L33), six checks pass. The `llms.txt` file has 30 characters after trimming, one short of the 31 needed to earn the last 15 points.
 
-The score measures technical readiness for AI search. It does not predict rankings or guarantee citations.
+![Run the audit, apply the three-layer method, render visuals, review the exact files and publish across channels. Check the result signed out and send any discrepancy back for another audit.](./docs/signalos-stack-flow.svg)
+
+The **3-Layer Signal Stack** covers access, sourced answers and signed-out proof. The Playbook describes an 11-agent workflow. Your team handles visuals, independent review, human approval for sensitive actions and publishing. [Compare all eight capabilities](https://github.com/topgeoclaim) · [Watch the 18.4-second replay](https://www.linkedin.com/feed/update/urn:li:activity:7537786431411470337/)
+
+*Duration from the approved W2 video pack.*
 
 ## Run locally
 
@@ -97,6 +119,8 @@ Deploy from the repository root. Vercel serves [`public/`](./public/) and runs o
 
 > [!IMPORTANT]
 > **Before public deployment**, isolate the runtime from private routes and privileged networks. Block outbound access to private and infrastructure destinations at the network level. Add a global traffic limit because the built-in limits apply per process. Check hosting plan eligibility, outbound network policies, traffic limits and costs. Some hosts route public address ranges differently.
+
+**Prefer hosted / managed?** [TopGEOClaim’s hosted app](https://app.topgeoclaim.com) offers a free website check. Sign-in is required. The app is closed source and separate from both MIT projects. TopGEOClaim also offers Managed Delivery.
 
 ## License
 
